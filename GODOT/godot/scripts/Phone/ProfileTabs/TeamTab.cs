@@ -6,12 +6,18 @@ using LifeLike.Game.Input;
 
 namespace LifeLike.Game.Phone.ProfileTabs;
 
-/// <summary>Zespół (zakładka 3 profilu na GBA): zawody z pastylką Wygrana / Dostępny / Zablok. i opisem mocy zaznaczonego.</summary>
+/// <summary>
+/// Zespół (zakładka 3 profilu na GBA): zawody z pastylką Wygrana / Dostępny / Zablok. i opisem mocy zaznaczonego.
+/// v0.23.2 (UI 3): gdy wszystkie zawody i karta mocy nie mieszczą się (telefon w pionie, poziomo) – przewijane okno
+/// wierszy jak w Katalogu; wiersz można dotknąć.
+/// </summary>
 public sealed class TeamTab : PhonePage
 {
     private readonly GameData _d;
     private readonly Profile _p;
     private readonly ListState _list = new();
+    private int _window = int.MaxValue;
+    private const float DetailH = 66, Gap = 6;
 
     public TeamTab(GameData d, Profile p)
     {
@@ -27,22 +33,33 @@ public sealed class TeamTab : PhonePage
     {
         var v = e.VDir;
         if (v == 0) return false;
-        _list.Move(v, _d.Classes.Length, _d.Classes.Length);
+        _list.Move(v, _d.Classes.Length, _window);
+        return true;
+    }
+
+    public override bool TapRow(int index)
+    {
+        _list.Sel = index;
         return true;
     }
 
     public override void Draw(PhonePainter p)
     {
         var n = _d.Classes.Length;
-        var card = p.Card(p.Top, n);
+        _window = System.Math.Clamp((int)((p.Bottom - p.Top - DetailH - Gap - 8) / PhonePainter.RowH), 3, n);
+        _list.Clamp(n, _window);
+        var rows = System.Math.Min(_window, n - _list.Top);
+        var card = p.Card(p.Top, rows);
         var tx = p.TextX(card);
         var right = card.End.X - 6;
-        for (var i = 0; i < n; i++)
+        for (var r = 0; r < rows; r++)
         {
-            var y = p.RowY(card, i);
+            var i = _list.Top + r;
+            var y = p.RowY(card, r);
             var sel = i == _list.Sel;
-            if (sel) p.Selected(card, i);
-            else if (i > 0) p.Divider(card, i);
+            if (sel) p.Selected(card, r);
+            else if (r > 0) p.Divider(card, r);
+            p.HitRow(card, r, i);
             var won = Meta.ClassWon(_p, i);
             var unl = Meta.ClassUnlocked(_d, _p, i);
             var ml = Progress.MasteryLevel(_d, _p, i); // v0.21.52 cz. b (#45): poziom mistrzostwa zawodu
@@ -50,9 +67,11 @@ public sealed class TeamTab : PhonePage
             var pw = p.Pill(right, y, pill, !unl ? PillKind.Gray : won || ml >= _d.MasteryLevels.Length ? PillKind.Done : PillKind.Group);
             p.Text(tx, y, _d.Classes[i].Name, sel ? Ink.Brand : unl ? Ink.Dark : Ink.Dim, TextAlign.Left, right - pw - 4 - tx);
         }
+        if (_list.Top > 0) p.Text(card.End.X - 4, card.Position.Y - 14, "^", Ink.Dim, TextAlign.Right);
+        if (_list.Top + rows < n) p.Text(card.End.X - 4, card.End.Y - 6, "v", Ink.Dim, TextAlign.Right);
         var s = _list.Sel;
         var c = _d.Classes[s];
-        var dc = p.CardH(card.End.Y + 6, 66);
+        var dc = p.CardH(card.End.Y + Gap, DetailH);
         var unlocked = Meta.ClassUnlocked(_d, _p, s);
         var photo = new Rect2(dc.Position.X + 8, dc.Position.Y + 8, 32, 32);
         p.C.DrawStyleBox(Ui.Box(Pal.Group, 5), photo);
