@@ -17,7 +17,7 @@ public static class FontFaces
     /// </summary>
     public static (string Path, int Size, float Cap, int Regular, int Bold) Spec(FontFace f) => f switch
     {
-        FontFace.Pixelify => ("res://assets/font/pixelify/PixelifySans-Variable.ttf", 13, 0.70f, 400, 600),
+        FontFace.Pixelify => ("res://assets/font/pixelify/PixelifySans-Variable.ttf", 13, 0.70f, 400, 500),
         FontFace.Vt323 => ("res://assets/font/vt323/VT323-Regular.ttf", 16, 0.56f, 0, 0),
         FontFace.Atkinson => ("res://assets/font/atkinson/AtkinsonHyperlegibleNext-Variable.ttf", 14, 0.668f, 500, 700),
         _ => ("", 0, 0f, 0, 0),

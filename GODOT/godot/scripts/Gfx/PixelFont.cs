@@ -106,15 +106,7 @@ public sealed class PixelFont
     {
         s = Normalize(s);
         if (Measure(s, scale) <= maxWidth) return s;
-        if (_vec is not null)
-        {
-            for (var i = s.Length - 1; i > 0; i--)
-            {
-                var cut = s[..i].TrimEnd() + "..";
-                if (_vec.Measure(cut, scale, false) <= maxWidth) return cut;
-            }
-            return "..";
-        }
+        if (_vec is not null) return FitVector(s, maxWidth, scale, false);
         var dots = Measure("..", scale);
         var w = 0;
         for (var i = 0; i < s.Length; i++)
@@ -123,6 +115,34 @@ public sealed class PixelFont
             if (w + dots > maxWidth) return s[..i].TrimEnd() + "..";
         }
         return s;
+    }
+
+    /// <summary>
+    /// v0.23.2 (UI 3): jednowierszowy napis w ciasnym miejscu (zakładki, przyciski): krój wektorowy najpierw lekko się
+    /// zmniejsza (do 80%, wyśrodkowany w linii), dopiero potem przycina; pikselowy tylko przycina (skala całkowita).
+    /// </summary>
+    public int DrawFit(CanvasItem ci, Vector2 pos, string s, int maxWidth, Ink ink, TextAlign align = TextAlign.Left, bool bold = false)
+    {
+        var scale = 1f;
+        if (_vec is not null)
+        {
+            var w = Measure(s, 1, bold);
+            if (w > maxWidth) scale = Mathf.Max(0.8f, maxWidth / (float)w);
+        }
+        var at = pos + new Vector2(0, (1 - scale) * LineHeight / 2);
+        var text = _vec is null ? Fit(s, maxWidth - (bold ? Normalize(s).Length : 0), scale) : FitVector(Normalize(s), maxWidth, scale, bold);
+        return Draw(ci, at, text, ink, align, scale, bold);
+    }
+
+    private string FitVector(string s, int maxWidth, float scale, bool bold)
+    {
+        if (_vec.Measure(s, scale, bold) <= maxWidth) return s;
+        for (var i = s.Length - 1; i > 0; i--)
+        {
+            var cut = s[..i].TrimEnd() + "..";
+            if (_vec.Measure(cut, scale, bold) <= maxWidth) return cut;
+        }
+        return "..";
     }
 
     /// <summary>Łamanie wierszy po słowach do szerokości maxWidth (znak nowej linii wymusza łamanie).</summary>
