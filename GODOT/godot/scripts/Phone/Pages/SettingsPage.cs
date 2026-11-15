@@ -154,7 +154,7 @@ public sealed class SettingsPage : PhonePage
                 GameSettings.Lights = !GameSettings.Lights;
                 break;
             case SettingsRow.Font: // wybór gracza zastępuje domyślny (czytelna na dotyku); widoki przerysowują się od razu
-                GameSettings.Font = GameSettings.ReadableFont ? "pixel" : "readable";
+                GameSettings.Font = PixelFont.Face != FontFace.Pixel ? "pixel" : "readable"; // wg kroju na ekranie (też po --font)
                 PixelFont.Use(GameSettings.ReadableFont ? FontFaces.DefaultReadable : FontFace.Pixel);
                 Layout.NotifyChanged();
                 break;
@@ -300,7 +300,7 @@ public sealed class SettingsPage : PhonePage
         SettingsRow.Language => (Loc.T("jezyk_language"), Loc.English ? "English" : "Polski", PillKind.Group),
         SettingsRow.View => (Loc.T("widok_mapy"), GameSettings.ThreeQuarter ? Loc.T("widok_3_4") : Loc.T("widok_plaski"), GameSettings.ThreeQuarter ? PillKind.Brand : PillKind.Group),
         SettingsRow.Lights => (Loc.T("efekty_swietlne"), GameSettings.Lights ? Loc.T("wl_4") : Loc.T("wyl"), GameSettings.Lights ? PillKind.Done : PillKind.Gray),
-        SettingsRow.Font => (Loc.T("czcionka"), GameSettings.ReadableFont ? Loc.T("czcionka_czytelna") : Loc.T("czcionka_pikselowa"), PillKind.Group),
+        SettingsRow.Font => (Loc.T("czcionka"), PixelFont.Face != FontFace.Pixel ? Loc.T("czcionka_czytelna") : Loc.T("czcionka_pikselowa"), PillKind.Group),
         SettingsRow.Help => (Loc.T("jak_grac"), "", PillKind.Gray),
         SettingsRow.SaveExit => (Loc.T("zapisz_i_wyjdz"), "", PillKind.Gray),
         SettingsRow.Abandon => (_confirm ? Loc.T("na_pewno_porzucic_jeszcze_raz") : Loc.T("porzuc_budowe"), _confirm ? Loc.T("tak") : "", PillKind.Late),
