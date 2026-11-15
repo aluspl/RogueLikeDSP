@@ -176,6 +176,9 @@ public static class Layout
         Changed?.Invoke();
     }
 
+    /// <summary>v0.23.2 (UI 3): powiadom warstwy i widoki bez zmiany rozmiaru (np. po zmianie kroju czcionki).</summary>
+    public static void NotifyChanged() => Changed?.Invoke();
+
     /// <summary>Przelicz od nowa (np. po zmianie okna z linii poleceń).</summary>
     public static void Refresh()
     {

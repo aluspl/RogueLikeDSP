@@ -10,6 +10,8 @@ namespace LifeLike.Game.Gfx;
 /// przez GODOT/tools/export_godot_assets.py: font/glyphs.png (litery), font/glyphs_edge.png (cień), font/font.json
 /// (kolejność znaków i szerokości). Rysuje własnoręcznie (DrawTextureRectRegion), więc kolory liter i cienia
 /// są dokładnie jak palety font_*.bmp na GBA, a skala jest zawsze całkowita (ostre piksele).
+/// v0.23.2 (UI 3): to samo API rysuje też „czytelną czcionkę” – krój wektorowy (VectorFace, wybór: Use/FontFaces);
+/// LineHeight, wyrównania, Fit/Wrap i cień zostają, więc widoki nie wiedzą, który krój jest aktywny.
 /// </summary>
 public sealed class PixelFont
 {
@@ -21,6 +23,20 @@ public sealed class PixelFont
     public static PixelFont I => _instance ??= new PixelFont();
 
     public static void Release() => _instance = null;
+
+    private static FontFace _face = FontFace.Pixel;
+
+    /// <summary>Aktywny krój (Pixel = bitmapa z GBA).</summary>
+    public static FontFace Face => _face;
+
+    /// <summary>v0.23.2 (UI 3): przełącza krój wszystkich tekstów (Ustawienia > Czcionka, --font).</summary>
+    public static void Use(FontFace face)
+    {
+        _face = face;
+        if (_instance is not null) _instance._vec = face == FontFace.Pixel ? null : new VectorFace(face);
+    }
+
+    private VectorFace _vec;
 
     private readonly Texture2D _letters;
     private readonly Texture2D _edges;
@@ -48,11 +64,13 @@ public sealed class PixelFont
         foreach (var e in root.GetProperty("widths").EnumerateArray()) w.Add(e.GetInt32());
         _widths = w.ToArray();
         for (var i = 0; i < chars.Length; i++) _index[chars[i]] = i;
+        if (_face != FontFace.Pixel) _vec = new VectorFace(_face);
     }
 
     /// <summary>Zamienia znaki spoza fontu (półpauzy, strzałki, cudzysłowy) na odpowiedniki ASCII.</summary>
     public string Normalize(string s)
     {
+        if (_vec is not null) return _vec.Normalize(s, Fallback);
         if (string.IsNullOrEmpty(s)) return "";
         StringBuilder sb = null;
         for (var i = 0; i < s.Length; i++)
@@ -77,6 +95,7 @@ public sealed class PixelFont
     public int Measure(string s, float scale, bool bold)
     {
         s = Normalize(s);
+        if (_vec is not null) return _vec.Measure(s, scale, bold);
         var w = 0;
         foreach (var c in s) w += Advance(c) + (bold && c != ' ' ? 1 : 0);
         return Mathf.CeilToInt(w * scale);
@@ -87,6 +106,15 @@ public sealed class PixelFont
     {
         s = Normalize(s);
         if (Measure(s, scale) <= maxWidth) return s;
+        if (_vec is not null)
+        {
+            for (var i = s.Length - 1; i > 0; i--)
+            {
+                var cut = s[..i].TrimEnd() + "..";
+                if (_vec.Measure(cut, scale, false) <= maxWidth) return cut;
+            }
+            return "..";
+        }
         var dots = Measure("..", scale);
         var w = 0;
         for (var i = 0; i < s.Length; i++)
@@ -135,6 +163,11 @@ public sealed class PixelFont
         var width = Measure(s, scale, bold);
         var x = Mathf.Round(pos.X - (align == TextAlign.Center ? width / 2 : align == TextAlign.Right ? width : 0));
         var y = Mathf.Round(pos.Y);
+        if (_vec is not null)
+        {
+            _vec.Draw(ci, x, y, s, ink, scale, bold);
+            return width;
+        }
         var drawEdge = ink.Edge.A > 0.01f;
         for (var pass = drawEdge ? 0 : 1; pass < 2; pass++)
         {

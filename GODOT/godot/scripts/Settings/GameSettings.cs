@@ -7,7 +7,7 @@ namespace LifeLike.Game.Settings;
 /// <summary>
 /// Ustawienia gry (klucz w rogu ekranu): głośność muzyki i dźwięków, wibracje, sterowanie dotykiem, ręka paska
 /// akcji, wielkość tekstu, filtr ekranu (v0.21.53: siła, telefon, ograniczony ruch), język (v0.21.53 cz. 2), widok mapy
-/// i efekty świetlne (v0.21.54). Zapis w user://settings.cfg (ConfigFile) - osobno od profilu gracza (profile.sav).
+/// i efekty świetlne (v0.21.54), czcionka (v0.23.2). Zapis w user://settings.cfg (ConfigFile) - osobno od profilu gracza (profile.sav).
 /// Test dymny i zrzuty nie czytają ani nie zapisują pliku (Persist = false).
 /// </summary>
 public static class GameSettings
@@ -39,6 +39,13 @@ public static class GameSettings
     public static bool ThreeQuarter { get; set; }
     /// <summary>v0.21.54 (#65): efekty świetlne – latarka czołowa, odblaski kałuż, błyski iskier i wybuchów (wył. = taniej na telefonie).</summary>
     public static bool Lights { get; set; } = true;
+    /// <summary>
+    /// v0.23.2 (UI 3): krój tekstu – "readable" (czytelny, wektorowy), "pixel" (pikselowy z GBA), "" = nie wybrano:
+    /// czytelny na dotyku (telefon), pikselowy na komputerze. Stare settings.cfg bez klucza = "" (bez migracji).
+    /// </summary>
+    public static string Font { get; set; } = "";
+    /// <summary>Czy rysować czytelną (wektorową) czcionką: wybór gracza albo domyślnie wg trybu dotyku.</summary>
+    public static bool ReadableFont => Font.Length == 0 ? Gfx.Layout.Touch : Font == "readable";
     public const int FilterSteps = 10;
     public static bool Persist { get; set; }
 
@@ -66,6 +73,7 @@ public static class GameSettings
         Language = (string)cfg.GetValue(Section, "language", Language) == "en" ? "en" : "pl";
         ThreeQuarter = (bool)cfg.GetValue(Section, "view_34", ThreeQuarter);
         Lights = (bool)cfg.GetValue(Section, "lights", Lights);
+        Font = (string)cfg.GetValue(Section, "font", Font) is "readable" or "pixel" ? (string)cfg.GetValue(Section, "font", Font) : "";
     }
 
     /// <summary>Język systemu: "pl" dla polskiego, "en" dla każdego innego.</summary>
@@ -90,6 +98,7 @@ public static class GameSettings
             cfg.SetValue(Section, "language", Language);
             cfg.SetValue(Section, "view_34", ThreeQuarter);
             cfg.SetValue(Section, "lights", Lights);
+            cfg.SetValue(Section, "font", Font);
             cfg.Save(Path);
         }
         Changed?.Invoke();
