@@ -4081,6 +4081,41 @@ int main()
             CHECK(! g.can_unequip(game::unequip_hand, false));   // broń zawodu w plecaku – broni w ręku nie da się zdjąć
             g.backpack[0] = bp_item(); CHECK(g.unequip(game::unequip_hand, true) && g.weapon_override < 0 && g.backpack_count() == 0);
         }
+        {   // v0.23.2 (UI 3): kabura a plecak – backpack_holster i unequip(unequip_holster), ulepszenia zostają przy broni
+            int lw2 = -1; for(int t = 0; t < data::tools_count; ++t) if(data::tools[t].weapon != lw && ! data::weapons[data::tools[t].weapon].master && data::tools[t].weapon != data::classes[0].weapon) { lw2 = data::tools[t].weapon; break; }
+            CHECK(lw2 >= 0 && data::belt_slot >= 0);
+            auto ex = [](int lvl, int trait, int charges, bool pending) { return (lvl & 15) | (((trait + 1) & 15) << 4) | ((charges & 15) << 8) | (pending ? 1 << 12 : 0); };
+            static game g; arena(g, 0); g.equip(data::belt_slot, game::belt_tier, 0); CHECK(g.has_belt());
+            g.weapon2 = lw; g.weapon2_rarity = 1; g.weapon2_perks = 3; g.weapon2_lvl = 2; g.weapon2_trait = 0; g.weapon2_charges = 3; g.weapon2_trait_pending = false;
+            g.backpack[1] = bp_weapon_item(lw2, 2, 5, ex(3, 1, 2, true)); const int t0 = g.turns;
+            CHECK(g.backpack_holster(1) && g.turns == t0 + 1 && g.weapon2 == lw2 && g.weapon2_rarity == 2 && g.weapon2_perks == 5);
+            CHECK(g.weapon2_lvl == 3 && g.weapon2_trait == 1 && g.weapon2_charges == 2 && g.weapon2_trait_pending);
+            CHECK(g.backpack[1].kind == bp_weapon && g.backpack[1].id == lw && g.backpack[1].rarity == 1 && g.backpack[1].perks == 3 && g.backpack[1].extra == ex(2, 0, 3, false));
+            CHECK(! g.backpack_holster(0) && ! g.backpack_holster(-1));   // pusty slot
+            g.backpack[0] = bp_gear_item(0, 1, 0); CHECK(! g.backpack_holster(0));   // sprzęt nie do kabury
+            // zdejmij z kabury do plecaka (tura), pełny plecak blokuje, PSZOK nie
+            g.backpack[0] = bp_item(); g.backpack[1] = bp_item(); const int t1 = g.turns;
+            CHECK(g.can_unequip(game::unequip_holster, false) && g.unequip(game::unequip_holster, false) && g.turns == t1 + 1 && g.weapon2 < 0 && g.has_belt());
+            CHECK(g.backpack[0].id == lw2 && g.backpack[0].rarity == 2 && g.backpack[0].perks == 5 && g.backpack[0].extra == ex(3, 1, 2, true));
+            CHECK(! g.can_unequip(game::unequip_holster, false) && ! g.unequip(game::unequip_holster, true));   // pusta kabura
+            CHECK(g.backpack_holster(0) && g.weapon2 == lw2 && g.weapon2_lvl == 3 && g.weapon2_trait_pending && g.backpack[0].kind == bp_empty);
+            for(int k = 0; k < g.backpack_slots(); ++k) g.backpack[k] = bp_gear_item(0, 0, 0);
+            CHECK(! g.can_unequip(game::unequip_holster, false) && ! g.unequip(game::unequip_holster, false) && g.weapon2 == lw2);
+            g.hero.hp = 5; const int xp = g.run_xp, t2 = g.turns;
+            CHECK(g.can_unequip(game::unequip_holster, true) && g.unequip(game::unequip_holster, true) && g.weapon2 < 0 && g.run_xp > xp && g.hero.hp == imin(g.hero.max_hp, 5 + data::pszok_hp) && g.turns == t2 + 1);
+            // broń zawodu w kaburze: do plecaka tak, do PSZOK-u nie
+            for(int k = 0; k < g.backpack_slots(); ++k) g.backpack[k] = bp_item();
+            g.weapon2 = data::classes[0].weapon;
+            CHECK(! g.can_unequip(game::unequip_holster, true) && g.unequip(game::unequip_holster, false) && g.backpack[0].id == data::classes[0].weapon);
+            // Hurtownia: bez tury
+            static game h; arena(h, 0); h.equip(data::belt_slot, game::belt_tier, 0); h.weapon2 = lw; h.backpack[0] = bp_weapon_item(lw2, 1, 0, 0);
+            h.st = status::stage_clear; h.act_cleared = true; const int t3 = h.turns;
+            CHECK(h.backpack_holster(0) && h.turns == t3 && h.weapon2 == lw2 && h.backpack[0].id == lw);
+            CHECK(h.unequip(game::unequip_holster, false) && h.turns == t3 && h.weapon2 < 0);
+            // bez pasa: nic
+            static game n; arena(n, 0); n.backpack[0] = bp_weapon_item(lw, 1, 0, 0); const int t4 = n.turns;
+            CHECK(! n.has_belt() && ! n.backpack_holster(0) && n.weapon2 < 0 && n.backpack[0].id == lw && n.turns == t4);
+        }
         {   // zapis: PBRUN20 trzyma plecak; PBRUN19 (stary rozmiar) wczytuje się z pustym plecakiem
             static run_save rs; static game g; g.new_run(2, 9); g.backpack[2] = bp_weapon_item(lw, 2, 3, 0x21); g.offer_pickup = 3;
             run_save_make(rs, g);
