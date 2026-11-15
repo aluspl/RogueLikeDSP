@@ -24,16 +24,19 @@ public sealed class VectorFace
 
     public VectorFace(FontFace face)
     {
-        var (path, size, cap, variable) = FontFaces.Spec(face);
+        var (path, size, cap, regular, bold) = FontFaces.Spec(face);
         var file = GD.Load<FontFile>(path);
         _size = size;
         _baseline = CapMid + size * cap / 2f;
-        _regular = file;
-        var bold = new FontVariation { BaseFont = file };
-        if (variable) bold.VariationOpentype = new Godot.Collections.Dictionary { [TextServerManager.GetPrimaryInterface().NameToTag("weight")] = 700 };
-        else bold.VariationEmbolden = 0.6f;
-        _bold = bold;
+        _regular = regular > 0 ? Weight(file, regular) : file;
+        _bold = bold > 0 ? Weight(file, bold) : new FontVariation { BaseFont = file, VariationEmbolden = 0.6f };
     }
+
+    private static FontVariation Weight(FontFile file, int wght) => new()
+    {
+        BaseFont = file,
+        VariationOpentype = new Godot.Collections.Dictionary { [TextServerManager.GetPrimaryInterface().NameToTag("weight")] = wght },
+    };
 
     public bool Has(char c) => _regular.HasChar(c);
 

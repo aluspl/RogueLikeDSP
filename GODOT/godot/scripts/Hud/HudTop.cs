@@ -65,10 +65,10 @@ public partial class HudTop : Control
 
         // rząd 1: HP, pasek, liczby, poziom z paskiem doświadczenia (szerokości od tekstu - HUD bywa wąski)
         var low = g.Hero.Hp * 4 <= g.Hero.MaxHp;
-        f.Draw(this, new Vector2(6, 2), "HP", Ink.Map);
+        var barX = Mathf.Max(26f, 6 + f.Draw(this, new Vector2(6, 2), "HP", Ink.Map) + 4); // v0.23.2 (UI 3): pasek za szerokością „HP” (krój)
         var blinkOff = low && ((int)(_clock * 4) & 1) == 1;
-        if (!blinkOff) DrawHpBar(new Rect2(26, 6, HpBarW, 8), g.Hero.Hp, g.Hero.MaxHp);
-        var x = 32f + HpBarW;
+        if (!blinkOff) DrawHpBar(new Rect2(barX, 6, HpBarW, 8), g.Hero.Hp, g.Hero.MaxHp);
+        var x = barX + 6 + HpBarW;
         x += f.Draw(this, new Vector2(x, 2), $"{g.Hero.Hp}/{g.Hero.MaxHp}", low ? Ink.MapBad : Ink.Map) + 10;
         x += f.Draw(this, new Vector2(x, 2), Loc.F("poz_2", g.HeroLevel), Ink.MapLoot) + 5;
         var prev = g.HeroLevel >= 2 ? g.D.LevelThresholds[g.HeroLevel - 2] : 0;
