@@ -36,3 +36,4 @@ __pycache__/
 .DS_Store
 **/.DS_Store
 .superpowers/
+web/gba/site/

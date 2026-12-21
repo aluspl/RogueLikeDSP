@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>PlanBudowlany – Roguelike o budowie domu (wersja GBA)</title>
+<style>
+  html,body{margin:0;height:100%;background:#f6f5f8;font-family:system-ui,sans-serif;color:#0b0b0f}
+  header{padding:14px 16px 6px;text-align:center}
+  h1{margin:0;font-size:20px;color:#6b4eff}
+  p.sub{margin:4px 0 0;font-size:13px;color:#636366}
+  #game{width:min(96vw,640px);aspect-ratio:3/2;margin:10px auto;background:#000;border-radius:12px;overflow:hidden}
+  footer{text-align:center;font-size:12px;color:#636366;padding:8px 12px 16px}
+  footer a{color:#6b4eff}
+</style>
+</head>
+<body>
+<header>
+  <h1>PlanBudowlany</h1>
+  <p class="sub">Roguelike o budowie domu · wersja GBA w przeglądarce</p>
+</header>
+<div id="game"></div>
+<footer>
+  Sterowanie: klawiatura (strzałki, X/Z, Enter) albo dotyk.
+  · <a href="https://planbudowlany.online">planbudowlany.online</a>
+</footer>
+<script>
+  window.EJS_player = "#game";
+  window.EJS_core = "gba";
+  window.EJS_gameUrl = "game.gba";
+  window.EJS_pathtodata = "data/";
+  window.EJS_gameName = "PlanBudowlany";
+  window.EJS_color = "#6b4eff";
+  window.EJS_startOnLoad = true;
+  window.EJS_Buttons = { playPause:true, saveState:false, loadState:false, screenshot:false, fullscreen:true };
+</script>
+<script src="data/loader.js"></script>
+</body>
+</html>
