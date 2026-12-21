@@ -1,7 +1,7 @@
 # TODO – PlanBudowlany RogueLike
 
 **Roadmapa i pomysły w jednym miejscu: [`docs/ROADMAP.md`](docs/ROADMAP.md)** (stan na 2026-12-21). Ten plik to szczegóły i historia.
-Ostatnia wydana wersja: v0.23.0; otwarta: **v0.23.2** (branch `dev/0.23`). Zasada: pomysły i poprawki trafiają do otwartej
+Ostatnia wydana wersja: **v0.23.2** (GBA i strona, 2026-12-21; aplikacja mobilna w testach). Publiczne repo dostaje już tylko poprawki. Zasada: pomysły i poprawki trafiają do otwartej
 wersji, po skończonym pakiecie changelog i pytanie „wydajemy?”; pełny zestaw testów (skill `rogue-test`) raz przed wydaniem.
 Historia zmian: [`GBA/CHANGELOG.md`](GBA/CHANGELOG.md). Opis projektów: [`README.md`](README.md).
 

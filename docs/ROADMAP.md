@@ -12,8 +12,8 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
 | 0.21 | Drzewko Szkoleń, mapa kariery, poziom inspektora, mistrzostwo zawodów, PL/EN, filtry i tryby dla daltonistów | ✅ wydana |
 | 0.22 | UX telefonu, rozmowa z Markiem między budowami, wybór zawodu, nowy widok drzewka | ✅ wydana (0.22.1) |
 | 0.23.0 | 45 broni, typy ciosów, rzadkość, Patent, pas z kaburą, artefakty i Gablota, Kawka | ✅ wydana 2026-11-08 |
-| 0.23.1 | Mniej kawy, drzwi magazynu z kłódką, nowe pęknięcie ściany | wchodzi do 0.23.2 |
-| **0.23.2** | Plecak, Skup i PSZOK, pauza i ekran Postać, czytelna czcionka na telefonie | 🔄 gotowa w kodzie, **niewydana** |
+| 0.23.1 | Mniej kawy, drzwi magazynu z kłódką, nowe pęknięcie ściany | ✅ wydana w 0.23.2 |
+| **0.23.2** | Plecak, Skup i PSZOK, pauza i ekran Postać, czytelna czcionka na telefonie | ✅ GBA i strona wydane 2026-12-21; aplikacja mobilna w testach |
 | 0.24 / 0.3 | Pierwsza wersja w repo organizacji | ⬜ planowana |
 
 **Podział repozytoriów:** publiczne repo jest zamrożone na serii 0.23 i dostaje tylko poprawki balansu i rażących błędów
@@ -24,11 +24,13 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
 - ✅ Krój czytelnej czcionki: Atkinson Hyperlegible Next.
 - ✅ Przegląd ekranów w pionie z nową czcionką (poprawione odstępy w Usterkach).
 - ✅ Decyzja (2026-12-21): Glazurnik tylko z bronią domyślną, etap 5 – 20,6% porażek jest w porządku, limit testu 22%.
-  Pomiar z nowym limitem jeszcze nieuruchomiony.
+  Geodeta, etap 6: limit 15%.
 - ✅ CHANGELOG: czcionkę, zakładkę Zespół i „Recycle” zamiast „Scrap”.
-- ⬜ Nowy build testowy (TestFlight, Google Play) i gra na telefonie.
+- ✅ Build testowy iOS w TestFlight.
+- ⬜ Build testowy w Google Play (Godot 4.8 wymaga pakietu Android SDK `cmdline-tools/latest`).
+- ⬜ Gra na telefonie, potem sklepy.
 - ✅ Przewodnik PDF: plecak, pauza, ekran Postać.
-- ⬜ Pełny zestaw testów i wydanie (zgoda właściciela 2026-12-21).
+- ✅ Pełny zestaw testów, GitHub Release i Drive (2026-12-21).
 
 ## 3. Następna wersja: 0.24 / 0.3 (repo organizacji)
 
@@ -129,7 +131,7 @@ Wymaga uzgodnienia API z zespołem PB.
 
 ## 9. Proponowana kolejność
 
-1. Domknąć i wydać 0.23.2.
+1. Sprawdzić 0.23.2 na telefonie i wysłać do sklepów.
 2. 0.24: karta i porównanie broni, boss areny, synergie. Równolegle buildy w chmurze.
 3. Pakiet zawartości: „Dom Kevina” jako nowy kontrakt, Zaplecze, sąsiad z działki.
 4. Konto PlanBudowlany i zapis w chmurze, po uzgodnieniu API.
