@@ -27,7 +27,7 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
   Geodeta, etap 6: limit 15%.
 - ✅ CHANGELOG: czcionkę, zakładkę Zespół i „Recycle” zamiast „Scrap”.
 - ✅ Build testowy iOS w TestFlight.
-- ⬜ Build testowy w Google Play (Godot 4.8 wymaga pakietu Android SDK `cmdline-tools/latest`).
+- ✅ Build testowy Android w Google Play (testy wewnętrzne, 230203).
 - ⬜ Gra na telefonie, potem sklepy.
 - ✅ Przewodnik PDF: plecak, pauza, ekran Postać.
 - ✅ Pełny zestaw testów, GitHub Release i Drive (2026-12-21).
