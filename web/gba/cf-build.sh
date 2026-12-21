@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
-# Build dla Cloudflare Pages: pobiera ROM z GitHub Release i składa web/gba/site/.
+# Build dla Cloudflare Pages: składa web/gba/site/ z web/gba/game.gba (ROM v0.23.2).
 # Build command w Pages:      bash web/gba/cf-build.sh
 # Build output directory:     web/gba/site
 # Lokalnie można podać gotowy ROM: ROM=/ścieżka/PlanBudowlanyRogue.gba bash web/gba/cf-build.sh
 set -euo pipefail
 
-ROM_URL="${ROM_URL:-https://github.com/aluspl/RogueLikeDSP/releases/download/v0.23.0/PlanBudowlanyRogue-v0.23.0.gba}"
+ROM_URL="${ROM_URL:-}"
+DEFAULT_ROM="$(cd "$(dirname "$0")" && pwd)/game.gba"   # ROM v0.23.2 z artefaktu CI (dev/0.23 @9050bd7b)
 HERE="$(cd "$(dirname "$0")" && pwd)"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 if [[ -z "${ROM:-}" ]]; then
-  curl -fsSL -o "$TMP/game.gba" "$ROM_URL"
-  ROM="$TMP/game.gba"
+  if [[ -n "$ROM_URL" ]]; then
+    curl -fsSL -o "$TMP/game.gba" "$ROM_URL"
+    ROM="$TMP/game.gba"
+  else
+    ROM="$DEFAULT_ROM"
+  fi
 fi
 
 if ! command -v 7z >/dev/null; then
