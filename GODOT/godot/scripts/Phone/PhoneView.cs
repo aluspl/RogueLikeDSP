@@ -460,7 +460,7 @@ public partial class PhoneView : Control, Touch.ITapTargets
             var frame = _icons is not null && i < _icons.Length ? _icons[i] : i;
             Assets.DrawFrame(this, on ? Assets.PhoneIcons : Assets.PhoneIconsDim, frame, Assets.Icon, new Vector2(Mathf.Round(cx - isz / 2f), tabTop + (full ? 5 : 3)), iconScale);
             var label = _single is null && i < _labels.Length ? _labels[i] : "";
-            if (label.Length > 0) f.Draw(this, new Vector2(Mathf.Round(cx), tabTop + (full ? 21 : 18)), f.Fit(label, (int)slot), on ? Ink.Brand : Ink.Dim, TextAlign.Center);
+            if (label.Length > 0) f.DrawFit(this, new Vector2(Mathf.Round(cx), tabTop + (full ? 21 : 18)), label, (int)slot, on ? Ink.Brand : Ink.Dim, TextAlign.Center);
         }
     }
 
@@ -520,7 +520,7 @@ public partial class PhoneView : Control, Touch.ITapTargets
             var r = new Rect2(Mathf.Round(area.Position.X + (first + i) * (w + gap)), area.Position.Y, Mathf.Round(w), area.Size.Y);
             var primary = a.Resolved == PageRole.Primary;
             DrawStyleBox(Ui.Box(primary ? Pal.Brand : Pal.Card, 10, primary ? Pal.Brand : Pal.Border), r);
-            f.Draw(this, new Vector2(r.GetCenter().X, Mathf.Round(r.GetCenter().Y - 9)), f.Fit(a.Label, (int)r.Size.X - 10 - a.Label.Length), primary ? Ink.White : Ink.Brand, TextAlign.Center, 1, true);
+            f.DrawFit(this, new Vector2(r.GetCenter().X, Mathf.Round(r.GetCenter().Y - 9)), a.Label, (int)r.Size.X - 10, primary ? Ink.White : Ink.Brand, TextAlign.Center, true);
             _buttons.Add((r, a.Action));
         }
     }

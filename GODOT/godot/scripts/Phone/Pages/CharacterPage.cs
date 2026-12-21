@@ -303,7 +303,7 @@ public sealed class CharacterPage : PhonePage
             var cx = Mathf.Round(card.Position.X + w * i + w / 2);
             if (i > 0) p.C.DrawRect(new Rect2(card.Position.X + w * i, card.Position.Y + 8, 1, h - 16), Pal.Border);
             p.F.Draw(p.C, new Vector2(cx, card.Position.Y + (big ? 4 : 2)), p.F.Fit(cols[i].Label, (int)w - 4), Ink.Dim, TextAlign.Center);
-            p.F.Draw(p.C, new Vector2(cx, card.Position.Y + (big ? 21 : 18)), p.F.Fit(cols[i].Value, (int)w - 4), cols[i].Ink, TextAlign.Center, 1, true);
+            p.F.DrawFit(p.C, new Vector2(cx, card.Position.Y + (big ? 21 : 18)), cols[i].Value, (int)w - 4, cols[i].Ink, TextAlign.Center, true);
         }
         return card.End.Y;
     }

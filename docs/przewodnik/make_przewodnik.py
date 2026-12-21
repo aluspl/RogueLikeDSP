@@ -540,6 +540,19 @@ pokazuje wszystkie artefakty: nieodkryte jako sylwetkę ze wskazówką, odkryte 
 <table class="small"><tr><th>Artefakt</th><th>Baza</th><th>Mechanika</th><th>Źródło</th></tr>{rows}</table>"""
 
 
+def sec_backpack():
+    return """<h2 class="break">10. Plecak, pauza i ekran Postać (v0.23.2)</h2>
+<table class="cat"><tr><th>Element</th><th>Zasada</th></tr>
+<tr><td><b>Plecak</b></td><td>6 miejsc na bronie i sprzęt z mapy, na jedną budowę. Zakładanie kosztuje turę, tak jak kabura.</td></tr>
+<tr><td><b>Znalezisko</b></td><td>Trzy wybory: Załóż / Weź (stary przedmiot do plecaka, przy pełnym zostaje na ziemi), Do plecaka, Zostaw.</td></tr>
+<tr><td><b>Porównanie</b></td><td>▲ lepsze, ▼ słabsze, = równe względem noszonego. Karta pokazuje „teraz -> po”.</td></tr>
+<tr><td><b>Skup</b></td><td>W Hurtowni po bossie aktu: przedmiot za materiały. Zwykły 1, Solidny 2, Markowy 3, Mistrzowski i artefakt 5 sztuk.</td></tr>
+<tr><td><b>PSZOK</b></td><td>Oddanie za darmo: +3 dośw., +2 za poziom przedmiotu i +2 HP. Na placu kosztuje turę.</td></tr>
+<tr><td><b>Pauza</b></td><td>Esc albo przycisk w rogu mapy: Wznów, Postać, Budowa, Ustawienia, Wyjdź do menu.</td></tr>
+<tr><td><b>Postać</b></td><td>Bohater ze slotami, 4 liczby (HP, Obrona, Atak, Kryt) i plecak jako siatka 3x2.</td></tr>
+</table>"""
+
+
 INTRO = f"""<h1>Przewodnik projektowy</h1>
 <p class="dim">Plan Budowlany: Roguelike · stan danych {esc(D.get('version', ''))} · wygenerowano z <code>GBA/data/game.json</code>
 skryptem <code>docs/przewodnik/make_przewodnik.py</code></p>
@@ -613,6 +626,7 @@ def main():
 {sec_stages()}
 {sec_perks()}
 {sec_artifacts()}
+{sec_backpack()}
 </body></html>"""
     html_path = OUT / "przewodnik_gry.html"
     html_path.write_text(doc, encoding="utf-8")

@@ -116,9 +116,10 @@ public sealed class ArtifactCaseView
             if (b >= 0) Add(Loc.F("gablota_baza", _d.Weapons[b].Name), Ink.Dim);
         }
         const int lh = 15;
-        var room = (int)((p.Bottom - y - 2 - 26 - 4) / lh);
+        var pad = 4 + PhonePainter.TextDy; // v0.23.2 (UI 3): p.Text przesuwa tekst o TextDy – ostatni wiersz nie wchodzi na ramkę
+        var room = (int)((p.Bottom - y - 2 - 26 - pad) / lh);
         var n = Math.Clamp(lines.Count, 0, Math.Max(1, room));
-        var dc = p.CardH(y, 26 + n * lh + 4);
+        var dc = p.CardH(y, 26 + n * lh + pad);
         var tx = dc.Position.X + 12;
         var right = dc.End.X - 8;
         WeaponSheet.DrawIcon(p.C, w, 3, new Rect2(tx - 2, dc.Position.Y + 4, 16, 16), found ? Colors.White : Shadow);

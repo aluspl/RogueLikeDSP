@@ -39,6 +39,8 @@ public partial class Main : Node2D
         // v0.21.53 cz. 2 (#40): język - z --lang, w testach polski, w grze z ustawień (domyślnie język systemu)
         Loc.English = (opts.Lang.Length > 0 ? opts.Lang : opts.Harness ? "pl" : GameSettings.Language) == "en";
         Layout.Touch = OS.HasFeature("mobile") || opts.Touch;
+        // v0.23.2 (UI 3): krój tekstu - z --font, inaczej z ustawień (domyślnie czytelny na dotyku)
+        PixelFont.Use(FontFaces.TryParse(opts.Font, out var face) ? face : GameSettings.ReadableFont ? FontFaces.DefaultReadable : FontFace.Pixel);
         if (opts.Portrait) Layout.SimulatedInsets = new Vector2(59, 34); // wyspa i pasek domowy iPhone'a 14 Pro Max (pt)
         if (opts.WindowSize != Vector2I.Zero && !OS.HasFeature("mobile"))
         {

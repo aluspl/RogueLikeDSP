@@ -358,7 +358,7 @@ nad paskiem domowym, mapa ~9 pól na szerokość, telefon jako aplikacja na cał
 
 ## Wymagania i uruchomienie
 
-- Godot 4.7 w wersji .NET (np. `brew install --cask godot-mono`), .NET 10 SDK.
+- Godot 4.8 w wersji .NET (np. `brew install --cask godot-mono`), .NET 10 SDK.
 - W Godot: *Import* → `GODOT/godot/project.godot`, uruchom scenę `scenes/Main.tscn`.
 - Z terminala: `godot-mono --path GODOT/godot` (opcjonalnie `-- --seed 1234`).
 - Test dymny bez okna (bot gra kilka etapów przez warstwę Godota, wybiera drugą ścieżkę, łata drogę deskami, gra
@@ -412,7 +412,7 @@ ręcznie do `.env.local`. Pole zespołu w `godot/export_presets.cfg` jest puste 
 (`godot-mono --headless --export-debug iOS`), `xcodebuild` z automatycznym podpisem (klucz API App Store Connect),
 instalacja i uruchomienie przez `xcrun devicectl` (USB albo Wi-Fi). Opcje: `--export` (tylko projekt Xcode),
 `--no-launch`; zmienne `UDID`, `ASC_KEY`, `ASC_KEY_ID`, `ASC_ISSUER_ID`, `TEAM_ID`, `BUNDLE_ID`. Wyniki w `GODOT/build/ios`.
-Wymaga szablonów eksportu 4.7.2.stable.mono, Xcode i: `rendering/textures/vram_compression/import_etc2_astc=true`
+Wymaga szablonów eksportu 4.8.stable.mono, Xcode i: `rendering/textures/vram_compression/import_etc2_astc=true`
 w project.godot (bez tego eksport iOS kończy się po cichu) oraz `godot/LifeLike.Game.sln` obok project.godot.
 Ikona `godot/icon.png` (1024x1024) powstaje w `tools/export_godot_assets.py`.
 

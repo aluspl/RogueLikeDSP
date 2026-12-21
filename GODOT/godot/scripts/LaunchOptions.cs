@@ -11,7 +11,7 @@ namespace LifeLike.Game;
 /// --filter ID (filtr ekranu bez względu na odblokowanie, v0.21.53), --lang pl|en (język, v0.21.53 cz. 2; testy bez
 /// --lang: polski), v0.21.54: --view flat|34 (widok mapy), --lights on|off (efekty świetlne), --bench SEKUNDY (ze zrzutem:
 /// pomiar czasu klatki sceny przed zapisem zrzutu), v0.23.0: --demo SEKUNDY [--class N] [--stage N] [--step KLATKI]
-/// (bot gra sam – nagrania reklamówki).
+/// (bot gra sam – nagrania reklamówki), v0.23.2: --font pixel|pixelify|vt323|atkinson (krój tekstu, porównania).
 /// </summary>
 public sealed class LaunchOptions
 {
@@ -43,6 +43,9 @@ public sealed class LaunchOptions
     public int DemoClass { get; private init; }
     public int DemoStage { get; private init; }
     public int DemoStep { get; private init; } = 8;
+
+    /// <summary>v0.23.2 (UI 3): --font NAZWA – wymuszony krój (pusty = ustawienia / domyślny wg dotyku).</summary>
+    public string Font { get; private init; } = "";
 
     public bool Monkey => MonkeySeed != 0;
 
@@ -93,6 +96,7 @@ public sealed class LaunchOptions
             DemoClass = int.TryParse(Arg("--class"), out var dc) ? dc : 0,
             DemoStage = int.TryParse(Arg("--stage"), out var ds) ? ds : 0,
             DemoStep = int.TryParse(Arg("--step"), out var dst) ? dst : 8,
+            Font = Arg("--font") ?? "",
         };
     }
 }

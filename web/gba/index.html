@@ -47,6 +47,11 @@
   #show{position:absolute;top:12px;right:16px}
   footer{text-align:center;font-size:14px;line-height:1.6;color:#55555c;padding:10px 12px 16px}
   footer p{margin:0}
+  #more{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 40px;padding:10px 0 16px;
+    font-size:16px;color:#0b0b0f;text-align:left}
+  #more div{display:flex;align-items:center;gap:14px}
+  #more a{font-weight:600;display:inline-block;padding:4px 0}
+  #more svg{width:104px;height:104px;background:#fff;border-radius:8px;flex:none}
   .t{display:none}
   .nw{white-space:nowrap}
 
@@ -57,7 +62,7 @@
   }
   /* Telefon i tablet: gra zajmuje resztę ekranu, a samouczek otwiera się na wierzchu. */
   @media (pointer:coarse){
-    #keys,.k{display:none}
+    #keys,.k,#more svg{display:none}
     .t{display:inline-flex}
     li.t{display:block}
     header p{display:none}
@@ -112,8 +117,14 @@
   </aside>
 </main>
 <footer>
-  <p><a href="https://planbudowlany.online">planbudowlany.online</a>
-  · Odtwarzacz: <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS</a>
+  <div id="more">
+    <div>
+      <svg viewBox="-2 -2 35 35" shape-rendering="crispEdges" role="img" aria-label="Kod QR: planbudowlany.online"><path d="M1 1h7v1H1zM10 1h1v1H10zM14 1h1v1H14zM17 1h4v1H17zM23 1h7v1H23zM1 2h1v1H1zM7 2h1v1H7zM9 2h1v1H9zM12 2h1v1H12zM15 2h3v1H15zM19 2h2v1H19zM23 2h1v1H23zM29 2h1v1H29zM1 3h1v1H1zM3 3h3v1H3zM7 3h1v1H7zM10 3h2v1H10zM13 3h3v1H13zM17 3h1v1H17zM20 3h1v1H20zM23 3h1v1H23zM25 3h3v1H25zM29 3h1v1H29zM1 4h1v1H1zM3 4h3v1H3zM7 4h1v1H7zM10 4h7v1H10zM19 4h1v1H19zM23 4h1v1H23zM25 4h3v1H25zM29 4h1v1H29zM1 5h1v1H1zM3 5h3v1H3zM7 5h1v1H7zM9 5h2v1H9zM12 5h1v1H12zM15 5h1v1H15zM18 5h4v1H18zM23 5h1v1H23zM25 5h3v1H25zM29 5h1v1H29zM1 6h1v1H1zM7 6h1v1H7zM11 6h1v1H11zM13 6h2v1H13zM19 6h3v1H19zM23 6h1v1H23zM29 6h1v1H29zM1 7h7v1H1zM9 7h1v1H9zM11 7h1v1H11zM13 7h1v1H13zM15 7h1v1H15zM17 7h1v1H17zM19 7h1v1H19zM21 7h1v1H21zM23 7h7v1H23zM13 8h3v1H13zM17 8h2v1H17zM20 8h1v1H20zM1 9h1v1H1zM3 9h1v1H3zM5 9h1v1H5zM7 9h1v1H7zM10 9h2v1H10zM13 9h1v1H13zM15 9h2v1H15zM18 9h1v1H18zM20 9h1v1H20zM25 9h1v1H25zM28 9h1v1H28zM3 10h1v1H3zM9 10h3v1H9zM13 10h1v1H13zM15 10h2v1H15zM21 10h3v1H21zM26 10h1v1H26zM29 10h1v1H29zM4 11h4v1H4zM12 11h3v1H12zM21 11h1v1H21zM23 11h1v1H23zM27 11h3v1H27zM1 12h1v1H1zM4 12h1v1H4zM6 12h1v1H6zM10 12h2v1H10zM13 12h1v1H13zM16 12h1v1H16zM18 12h1v1H18zM21 12h3v1H21zM25 12h1v1H25zM28 12h1v1H28zM1 13h1v1H1zM3 13h1v1H3zM6 13h6v1H6zM17 13h2v1H17zM20 13h4v1H20zM26 13h1v1H26zM28 13h2v1H28zM1 14h2v1H1zM5 14h2v1H5zM11 14h2v1H11zM14 14h1v1H14zM16 14h2v1H16zM21 14h1v1H21zM23 14h1v1H23zM26 14h1v1H26zM29 14h1v1H29zM3 15h1v1H3zM5 15h1v1H5zM7 15h2v1H7zM10 15h1v1H10zM13 15h1v1H13zM15 15h3v1H15zM19 15h1v1H19zM22 15h5v1H22zM28 15h2v1H28zM1 16h1v1H1zM3 16h3v1H3zM8 16h2v1H8zM14 16h2v1H14zM17 16h4v1H17zM24 16h1v1H24zM26 16h1v1H26zM28 16h1v1H28zM1 17h1v1H1zM4 17h1v1H4zM6 17h3v1H6zM10 17h1v1H10zM12 17h1v1H12zM15 17h2v1H15zM18 17h1v1H18zM21 17h3v1H21zM26 17h1v1H26zM28 17h2v1H28zM3 18h1v1H3zM6 18h1v1H6zM8 18h1v1H8zM12 18h2v1H12zM15 18h2v1H15zM21 18h3v1H21zM26 18h2v1H26zM29 18h1v1H29zM1 19h1v1H1zM4 19h1v1H4zM7 19h1v1H7zM9 19h1v1H9zM13 19h2v1H13zM18 19h1v1H18zM21 19h3v1H21zM25 19h1v1H25zM28 19h2v1H28zM2 20h2v1H2zM5 20h1v1H5zM8 20h3v1H8zM13 20h1v1H13zM16 20h1v1H16zM18 20h1v1H18zM20 20h3v1H20zM25 20h2v1H25zM28 20h1v1H28zM1 21h1v1H1zM3 21h2v1H3zM7 21h1v1H7zM10 21h1v1H10zM13 21h1v1H13zM17 21h2v1H17zM20 21h6v1H20zM9 22h6v1H9zM16 22h3v1H16zM20 22h2v1H20zM25 22h1v1H25zM27 22h3v1H27zM1 23h7v1H1zM11 23h1v1H11zM13 23h1v1H13zM15 23h3v1H15zM20 23h2v1H20zM23 23h1v1H23zM25 23h2v1H25zM28 23h2v1H28zM1 24h1v1H1zM7 24h1v1H7zM10 24h1v1H10zM12 24h4v1H12zM17 24h3v1H17zM21 24h1v1H21zM25 24h2v1H25zM28 24h1v1H28zM1 25h1v1H1zM3 25h3v1H3zM7 25h1v1H7zM9 25h1v1H9zM13 25h1v1H13zM15 25h2v1H15zM19 25h1v1H19zM21 25h5v1H21zM28 25h1v1H28zM1 26h1v1H1zM3 26h3v1H3zM7 26h1v1H7zM10 26h1v1H10zM12 26h5v1H12zM21 26h1v1H21zM24 26h2v1H24zM27 26h1v1H27zM1 27h1v1H1zM3 27h3v1H3zM7 27h1v1H7zM9 27h1v1H9zM11 27h4v1H11zM18 27h1v1H18zM20 27h2v1H20zM24 27h3v1H24zM29 27h1v1H29zM1 28h1v1H1zM7 28h1v1H7zM10 28h3v1H10zM14 28h1v1H14zM16 28h1v1H16zM21 28h1v1H21zM23 28h2v1H23zM28 28h1v1H28zM1 29h7v1H1zM9 29h3v1H9zM13 29h1v1H13zM17 29h1v1H17zM20 29h3v1H20zM25 29h2v1H25zM28 29h2v1H28z"/></svg>
+      <p>Budujesz naprawdę? Zaplanuj budowę:<br><a href="https://planbudowlany.online" target="_blank" rel="noopener">planbudowlany.online</a></p>
+    </div>
+    <p>Wersja retro na własny sprzęt:<br><a href="https://github.com/aluspl/RogueLikeDSP/releases/latest" target="_blank" rel="noopener">Pobierz plik .gba z GitHuba</a></p>
+  </div>
+  <p>Odtwarzacz: <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS</a>
   (<a href="LICENSE-EmulatorJS.txt">GPL-3.0</a>), <a href="https://github.com/mgba-emu/mgba">mGBA</a> (MPL-2.0)</p>
 </footer>
 <script>

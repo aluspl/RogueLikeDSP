@@ -1,6 +1,6 @@
 # CLAUDE.md – RogueLikeDSP (Plan Budowlany: Roguelike / Project Builder: Roguelike)
 
-Roguelike o budowie domu w dwóch wersjach ze **wspólną logiką i danymi**: GBA (Butano, C++20, `GBA/`) i Godot 4.7 .NET
+Roguelike o budowie domu w dwóch wersjach ze **wspólną logiką i danymi**: GBA (Butano, C++20, `GBA/`) i Godot 4.8 .NET
 (C#, `GODOT/`, iOS/Android/desktop). Stan prac i plan: [`TODO.md`](TODO.md). Historia: [`GBA/CHANGELOG.md`](GBA/CHANGELOG.md).
 
 ## Sposób pracy (ustalony z właścicielem)
@@ -46,7 +46,7 @@ repro (scenariusze GBA, `monkey_replay.py`, `--monkey SEED`), kroki wydania.
   max 128 sprite'ów i 4 warstwy BG; jedna pusta klatka między scenami zwalnia sprite'y; nie rysuj okna dwa razy w klatce.
   Profil w SRAM ma wersje z migracjami (teraz v17, 384 B; zapis budowy od offsetu 512, magic `PBRUN16`) – nowe pola =
   nowa wersja + migracja, nigdy nie łam starych zapisów.
-- **Godot/iOS:** eksport wymaga `import_etc2_astc=true` i `godot/LifeLike.Game.sln`; szablony 4.7.2.stable.mono;
+- **Godot/iOS:** eksport wymaga `import_etc2_astc=true` i `godot/LifeLike.Game.sln`; szablony 4.8.stable.mono;
   podpis TestFlight lokalnym certyfikatem „Apple Distribution” + profil z `asc_profile.py` (klucz API nie ma cloud signing).
   Apple po akceptacji umowy potrafi jeszcze chwilę zwracać 403.
 - **Android:** gradle, target SDK 36, versionCode = MINOR*10000 + PATCH*100 + BUILD (0.21.54 → 215400); klucz uploadu

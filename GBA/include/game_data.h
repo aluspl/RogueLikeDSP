@@ -1190,7 +1190,7 @@ inline constexpr core::ltext extras_help[] = {   // Jak grać: wydarzenia z wybo
     { "Hurtownia: ulepsz (zł+stal):", "Merchant: upgrade (zł+steel):" },
     { "+1 obrażeń za poziom, maks. +3,", "+1 damage per level, max +3," },
     { "od +2 cecha. Plecak: 6 miejsc,", "trait from +2. Pack: 6 slots," },
-    { "po bossie Skup i PSZOK (dośw.).", "after boss: sell or scrap (XP)." },
+    { "po bossie Skup i PSZOK (dośw.).", "after boss: sell, recycle (XP)." },
     { "Pęknięta ściana / drzwi:", "Cracked wall / door:" },
     { "magazyn. Klucz ma problem", "storeroom. A problem has the" },
     { "(często elita). Ścianę kruszy", "key (often elite). Operator or" },
@@ -3110,16 +3110,16 @@ inline constexpr core::ltext ui_texts[] = {
     { "Weź, stara przepada", "Take, old is lost" },
     { "Hurtownia", "Merchant" },
     { "Skup", "Sell" },
-    { "PSZOK", "Scrap" },
+    { "PSZOK", "Recycle" },
     { "A: sprzedaj za materiały", "A: sell for materials" },
-    { "A: oddaj za dośw. i HP", "A: give away for XP, HP" },
+    { "A: oddaj za dośw. i HP", "A: recycle for XP, HP" },
     { "Sprzedane!", "Sold!" },
     { "Segregacja zaliczona!", "Sorted and recycled!" },
     { "Zamiana bez tury.", "Swap costs no turn." },
     { "Marek: plecak", "Marek: backpack" },
     { "6 miejsc. Zamiana: tura", "6 slots, swap = 1 turn" },
     { "A plecak góra prem dół Bryg", "A pack up boons dn crew" },
-    { "L/R: Skup, PSZOK, Plecak", "L/R: Sell, Scrap, Pack" },
+    { "L/R: Skup, PSZOK, Plecak", "L/R: Sell, Recycle, Pack" },
 };
 inline const char* tr(ui::id i) { return ui_texts[i]; }
 
