@@ -1,18 +1,35 @@
-# Wersja GBA w przeglądarce (strona)
+# Gra w przeglądarce (strona)
 
-`build.sh` składa statyczny katalog `site/` z:
-- `index.html` (EmulatorJS 4.2.3, rdzeń mGBA),
-- `game.gba` podany jako argument,
-- `data/` z EmulatorJS (tylko rdzeń mGBA).
+Statyczna strona z wersją GBA dla `rogue.planbudowlany.online`. `build.sh` składa katalog `site/` z:
+- `index.html` i `pl.json` (strona i polskie napisy odtwarzacza),
+- `game.gba` podanego jako argument,
+- `data/` z EmulatorJS 4.2.3 (tylko rdzeń mGBA), pobranego z npm i sprawdzonego sumą SHA-256,
+- `LICENSE-EmulatorJS.txt`.
 
-Użycie:
+## Budowanie i podgląd
 
-    web/gba/build.sh path/to/PlanBudowlanyRogue.gba
-    # wynik: web/gba/site/ → deploy na Cloudflare Pages
+    ROM=ścieżka/PlanBudowlanyRogue.gba bash web/gba/cf-build.sh
+    python3 -m http.server 8791 --directory web/gba/site   # http://127.0.0.1:8791
 
-Ustaw `EJS_SHA256` (sha256 archiwum z release EmulatorJS), żeby zweryfikować pobranie.
+Wystarczą `curl` i `tar`, 7z nie jest potrzebne.
+
+## Cloudflare Pages
+
+| Ustawienie | Wartość |
+|---|---|
+| Framework preset | None (repo ma `_config.yml`, nie wybierać Jekylla) |
+| Build command | `bash web/gba/cf-build.sh` |
+| Build output directory | `web/gba/site` |
+| Zmienna `ROM_URL` | adres ROM-u z GitHub Release, jeśli w repo nie ma `web/gba/game.gba` |
+
+## Na co uważać w EmulatorJS 4.2.3
+- Autostart to `EJS_startOnLoaded` (nie `EJS_startOnLoad`). Zostawiamy przycisk „Zagraj”: bez kliknięcia
+  przeglądarka i tak blokuje dźwięk.
+- `#game` dostaje wysokość 100%, dlatego proporcje trzyma ramka `#frame`.
+- Procedura przy zamykaniu strony kasuje zapis gry po odświeżeniu. `index.html` ją wyłącza. Przy zmianie wersji
+  trzeba sprawdzić: zagraj, odśwież stronę, gra nie powinna pytać o język.
+- Nowy ROM jest rozpoznawany tylko po rozmiarze pliku, dlatego `EJS_CacheLimit = 0`.
 
 ## Licencja
-EmulatorJS jest na licencji GPL-3.0. Strona zawiera jego pliki, więc przy publikacji trzeba
-dołączyć licencję EmulatorJS i link do jego źródeł. Sama gra nie jest z nim połączona. Repo nie ma
-pliku LICENSE – do ustalenia przez właściciela.
+EmulatorJS jest na licencji GPL-3.0. Strona zawiera jego licencję, źródła JS i link do repozytorium. Sama gra nie jest
+z nim połączona. Repo nie ma pliku LICENSE – do ustalenia przez właściciela.
