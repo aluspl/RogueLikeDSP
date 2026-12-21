@@ -24,7 +24,8 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
 - ⬜ Decyzja: krój czytelnej czcionki. Teraz domyślny jest Atkinson Hyperlegible Next; do wyboru są też Pixelify Sans
   i VT323 (`--font`, zmiana to jedna linia w `FontFaces.cs`).
 - ⬜ Zrzuty porównawcze czcionek i przegląd wszystkich ekranów w pionie (poprzednie plansze nie zostały ukończone).
-- ⬜ Decyzja: Glazurnik w pomiarze broni – 20,6% porażek na etapie 5 przy limicie 19 (od zmiany kawy w 0.23.1).
+- ✅ Decyzja (2026-12-21): Glazurnik tylko z bronią domyślną, etap 5 – 20,6% porażek jest w porządku, limit testu 22%.
+  Pomiar z nowym limitem jeszcze nieuruchomiony.
 - ⬜ CHANGELOG: dopisać czcionkę, zakładkę Zespół i „Recycle” zamiast „Scrap”.
 - ⬜ Nowy build testowy (TestFlight, Google Play) i gra na telefonie.
 - ⬜ Przewodnik PDF: plecak, pauza, ekran Postać.

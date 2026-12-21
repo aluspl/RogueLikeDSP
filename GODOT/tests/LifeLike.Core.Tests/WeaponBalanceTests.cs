@@ -87,7 +87,8 @@ public class WeaponBalanceTests
         }
     }
 
-    /// <summary>Spec. 4.7 pkt 3: udział porażek bota z bronią domyślną na żadnym etapie nie rośnie o więcej niż 10 p.p.</summary>
+    /// <summary>Spec. 4.7 pkt 3: udział porażek bota z bronią domyślną na żadnym etapie nie rośnie o więcej niż 10 p.p.
+    /// Wyjątek (decyzja właściciela 2026-12-21): Glazurnik, etap 5 – do 22%; ok. 20% porażek jest w porządku, gra bywała za łatwa.</summary>
     [BalanceFact]
     public void DefaultWeaponStageShare()
     {
@@ -96,8 +97,9 @@ public class WeaponBalanceTests
         {
             for (var s = 0; s < BaseDeath10[c].Length; ++s)
             {
-                Assert.True(r.DefaultOnly.Death10[c][s] <= BaseDeath10[c][s] + 100,
-                    $"{D.Classes[c].Name}, etap {s}: {r.DefaultOnly.Death10[c][s] / 10.0} vs v0.22.1 {BaseDeath10[c][s] / 10.0}");
+                var limit = D.Classes[c].Name == "Glazurnik" && s == 5 ? 220 : BaseDeath10[c][s] + 100;
+                Assert.True(r.DefaultOnly.Death10[c][s] <= limit,
+                    $"{D.Classes[c].Name}, etap {s}: {r.DefaultOnly.Death10[c][s] / 10.0}, limit {limit / 10.0} (v0.22.1 {BaseDeath10[c][s] / 10.0})");
             }
         }
     }

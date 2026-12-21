@@ -283,7 +283,7 @@ Decyzje właściciela (2026-11-05) do katalogu broni:
 | 81 | Nowe zawody (broń domyślna z nowego systemu broni, moc, portret) | ⬜ | ⬜ |
 | 82 | Nowi bossowie (problemy budowy, nie ludzie; mechanika i zapowiedź ciosu) | ⬜ | ⬜ |
 | 83 | Zmiany mocy zawodów (przegląd 12 mocy, spójność z trybem B broni) | ⬜ | ⬜ |
-| 73 | Trudność wg gracza (patrz #73 w v0.22.0) – razem z balansem broni | ⬜ | ⬜ |
+| 73 | Trudność wg gracza (patrz #73 w v0.22.0) – razem z balansem broni. Właściciel 2026-12-21: miał wrażenie, że było za łatwo; bot na Normalnym ma w v0.23.2 32,6%, a plan z #93 to 25–28% | ⬜ | ⬜ |
 | 94 | **Easter egg: suczka Kawka / CoffeeDog** (pomysł właściciela 2026-11-08): ~co 2–3 budowy (dog.chancePct 40, osobny skrót seeda – RNG gry bez zmian) na jednym etapie Aktu I bez bossa siedzi w błocie (wnętrze pokoju, z dala od startu) suczka w typie owczarka, rudo-czarna. Nie problem: nie da się jej trafić, problemy ją omijają. Wejście = głaskanie: ogłoszenie z dłonią i serduszkami, +3 dośw. (raz na budowę), dymek nad nią z sarkastyczną oceną postępów (16 ocen wg stanu: etap, HP, kask, usterki, porażki, wygrane, kawa, poziom, Mistrzowska broń); kolejne wejście – zamiana pól. Wpis „Spotkana Kawka” w Katalogu, odznaka **Psi przyjaciel** (4 budowy z Kawką, licznik w profilu v20). Sceny dog-map, dog-pet, dog-quip, dog-catalog; GBA scenariusz 77 | ✅ (v0.23.0) | ✅ (sprite na mapie, ocena w banerach) |
 
 ### Gdzie skończyliśmy (2026-11-07)
