@@ -13,14 +13,11 @@ Statyczna strona z wersją GBA dla `rogue.planbudowlany.online`. `build.sh` skł
 
 Wystarczą `curl` i `tar`, 7z nie jest potrzebne.
 
-## Cloudflare Pages
+## Cloudflare
 
-| Ustawienie | Wartość |
-|---|---|
-| Framework preset | None (repo ma `_config.yml`, nie wybierać Jekylla) |
-| Build command | `bash web/gba/cf-build.sh` |
-| Build output directory | `web/gba/site` |
-| Zmienna `ROM_URL` | adres ROM-u z GitHub Release, jeśli w repo nie ma `web/gba/game.gba` |
+Stronę wystawia projekt Workers `roguelikedsp`, podłączony do repo. Ustawienia są w `wrangler.jsonc` w korzeniu repo:
+`npx wrangler deploy` sam uruchamia `web/gba/cf-build.sh` i wysyła `web/gba/site`. W panelu nie trzeba ustawiać
+build command. ROM pochodzi z `web/gba/game.gba`, a zmienna `ROM_URL` w ustawieniach builda pozwala wziąć go z GitHub Release.
 
 ## Na co uważać w EmulatorJS 4.2.3
 - Autostart to `EJS_startOnLoaded` (nie `EJS_startOnLoad`). Zostawiamy przycisk „Zagraj”: bez kliknięcia
