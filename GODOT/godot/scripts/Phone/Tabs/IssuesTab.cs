@@ -13,7 +13,7 @@ namespace LifeLike.Game.Phone.Tabs;
 public sealed class IssuesTab : PhonePage
 {
     /// <summary>Wysokość wiersza zgłoszenia (v0.23.2: przy dotyku w pionie wyższa).</summary>
-    private static int Row => PhoneView.Full && Layout.Touch ? 42 : 36;
+    private static int Row => PhoneView.Full && Layout.Touch ? 48 : 36;
     private readonly CoreGame _g;
 
     public IssuesTab(CoreGame g) => _g = g;
@@ -64,7 +64,7 @@ public sealed class IssuesTab : PhonePage
             var kills = _g.KillsByType[def] > 0 ? $" x{_g.KillsByType[def]}" : "";
             var boss = _g.SDef().Boss == def ? " (boss)" : "";
             p.Text(x, y, $"#{r + 1} {ed.Name}{kills}{boss}", Ink.Dark, TextAlign.Left, card.End.X - 10 - pw - x);
-            p.Text(x, y + Row - 20, ed.Desc, Ink.Dim, TextAlign.Left, card.End.X - 8 - x);
+            p.Text(x, y + Row - (Row > 36 ? 25 : 20), ed.Desc, Ink.Dim, TextAlign.Left, card.End.X - 8 - x);
         }
     }
 }
