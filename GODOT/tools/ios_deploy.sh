@@ -10,7 +10,7 @@
 #   ASC_KEY  klucz App Store Connect API (.p8) do automatycznego podpisu; zawartości klucza skrypt nie czyta
 #   ASC_KEY_ID, ASC_ISSUER_ID, TEAM_ID, BUNDLE_ID
 #
-# Wymaga: Godot 4.7.2 .NET (godot-mono) z szablonami eksportu 4.7.2.stable.mono, .NET SDK, Xcode.
+# Wymaga: Godot 4.8 .NET (godot-mono) z szablonami eksportu 4.8.stable.mono, .NET SDK, Xcode.
 # Wyniki (projekt Xcode, DerivedData, .app) w GODOT/build/ios - poza gitem.
 set -euo pipefail
 
@@ -81,7 +81,7 @@ rm -rf "$OUT/PBRogue" "$OUT/PBRogue.xcodeproj" "$OUT/PBRogue.pck"
 mkdir -p "$OUT"
 "$GODOT_BIN" --headless --path "$PROJECT" --export-debug iOS "$OUT/PBRogue.ipa"
 if [ ! -d "$OUT/PBRogue.xcodeproj" ]; then
-    echo "Eksport nie utworzył $OUT/PBRogue.xcodeproj (sprawdź szablony eksportu 4.7.2.stable.mono," >&2
+    echo "Eksport nie utworzył $OUT/PBRogue.xcodeproj (sprawdź szablony eksportu 4.8.stable.mono," >&2
     echo "rendering/textures/vram_compression/import_etc2_astc=true i godot/LifeLike.Game.sln)." >&2
     exit 1
 fi

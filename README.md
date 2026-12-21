@@ -1,8 +1,8 @@
 # RogueLikeDSP – PlanBudowlany RogueLike (dawniej LifeLike)
 
-> **Stan repozytorium:** to publiczne repo zostaje zamrożone na wersji **v0.23.0** (ostatnie wydanie open source,
-> wersja GBA i Godot obok siebie) jako przykład wspólnej logiki C++/C#. Dalszy rozwój wersji Godot (od 0.3) toczy się
-> w prywatnym repozytorium organizacji. Publiczne repo dostaje jeszcze tylko poprawki balansu i rażących błędów
+> **Stan repozytorium:** to publiczne repo zostaje zamrożone na serii **0.23** (ostatnia otwarta,
+> wersja GBA i Godot obok siebie) jako przykład wspólnej logiki C++/C#. Wersja Godot jest
+> od v0.23.2 rozwijana i budowana w prywatnym repozytorium organizacji; tu zostaje wersja GBA i strona z grą. Publiczne repo dostaje jeszcze tylko poprawki balansu i rażących błędów
 > (wydania 0.23.x).
 
 Roguelike o budowie domu: przechodzisz 10 etapów budowy w 3 aktach (Fundamenty → … → Wykończenie i odbiór; po
@@ -48,7 +48,7 @@ Projekt zaczął się w 2017 roku jako LifeLike (Unity, konkurs DSP2017), a w 20
 | Folder | Co to jest | Stan |
 |---|---|---|
 | [`GBA/`](GBA/README.md) | PlanBudowlany RogueLike na konsole GBA i emulatory (Butano, C++20) | grywalne, wydania ROM co wersję |
-| [`GODOT/`](GODOT/README.md) | ta sama gra w Godot 4.7 + C#: logika 1:1 z GBA, bogatsza oprawa, telefon jako interfejs, wersja mobilna (iOS/Android) | w rozwoju |
+| [`GODOT/`](GODOT/README.md) | ta sama gra w Godot 4.8 + C#: logika 1:1 z GBA, bogatsza oprawa, telefon jako interfejs, wersja mobilna (iOS/Android) | w rozwoju |
 
 Wspólne dane gry (zawody, przedmioty, wrogowie, etapy, odznaki, teksty) są w jednym pliku
 [`GBA/data/game.json`](GBA/data/game.json) – GBA generuje z niego nagłówek C++, Godot czyta go bezpośrednio.
@@ -57,7 +57,7 @@ Wspólne dane gry (zawody, przedmioty, wrogowie, etapy, odznaki, teksty) są w j
 
 - **GBA:** ROM-y z changelogiem w [Releases](https://github.com/aluspl/RogueLikeDSP/releases) (np. mGBA, Miyoo;
   na Miyoo po wgraniu nowego ROM-u: lista gier → Y → Refresh). Zmiany: [`GBA/CHANGELOG.md`](GBA/CHANGELOG.md).
-- **Godot (desktop):** `godot-mono --path GODOT/godot` (wymaga Godot 4.7 .NET i .NET SDK).
+- **Godot (desktop):** `godot-mono --path GODOT/godot` (wymaga Godot 4.8 .NET i .NET SDK).
 - **Godot (iPhone):** `GODOT/tools/ios_deploy.sh` – buduje, podpisuje i instaluje na podłączonym iPhonie
   (szczegóły w [`GODOT/README.md`](GODOT/README.md)).
 

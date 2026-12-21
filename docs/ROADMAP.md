@@ -21,15 +21,14 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
 
 ## 2. Do domknięcia: v0.23.2
 
-- ⬜ Decyzja: krój czytelnej czcionki. Teraz domyślny jest Atkinson Hyperlegible Next; do wyboru są też Pixelify Sans
-  i VT323 (`--font`, zmiana to jedna linia w `FontFaces.cs`).
-- ⬜ Zrzuty porównawcze czcionek i przegląd wszystkich ekranów w pionie (poprzednie plansze nie zostały ukończone).
+- ✅ Krój czytelnej czcionki: Atkinson Hyperlegible Next.
+- ✅ Przegląd ekranów w pionie z nową czcionką (poprawione odstępy w Usterkach).
 - ✅ Decyzja (2026-12-21): Glazurnik tylko z bronią domyślną, etap 5 – 20,6% porażek jest w porządku, limit testu 22%.
   Pomiar z nowym limitem jeszcze nieuruchomiony.
-- ⬜ CHANGELOG: dopisać czcionkę, zakładkę Zespół i „Recycle” zamiast „Scrap”.
+- ✅ CHANGELOG: czcionkę, zakładkę Zespół i „Recycle” zamiast „Scrap”.
 - ⬜ Nowy build testowy (TestFlight, Google Play) i gra na telefonie.
-- ⬜ Przewodnik PDF: plecak, pauza, ekran Postać.
-- ⬜ Pełny zestaw testów, potem „wydajemy?”.
+- ✅ Przewodnik PDF: plecak, pauza, ekran Postać.
+- ⬜ Pełny zestaw testów i wydanie (zgoda właściciela 2026-12-21).
 
 ## 3. Następna wersja: 0.24 / 0.3 (repo organizacji)
 
