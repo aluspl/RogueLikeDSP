@@ -1,0 +1,7 @@
+// Cloudflare Workers: statyczna strona z grą w przeglądarce (opis: web/gba/README.md).
+{
+  "name": "roguelikedsp",
+  "compatibility_date": "2026-12-01",
+  "build": { "command": "bash web/gba/cf-build.sh" },
+  "assets": { "directory": "./web/gba/site" }
+}

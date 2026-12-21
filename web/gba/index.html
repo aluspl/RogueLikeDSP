@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plan Budowlany: Roguelike – zagraj w przeglądarce</title>
+<meta name="description" content="Roguelike o budowie domu. Zagraj za darmo w przeglądarce, na komputerze i telefonie.">
+<link rel="icon" href="data:,">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100dvh;
+    background:#f6f5f8;font-family:system-ui,sans-serif;color:#0b0b0f}
+  header{padding:14px 16px 10px;text-align:center}
+  h1{margin:0;font-size:22px;color:#6b4eff}
+  header p{margin:4px 0 0;font-size:15px;color:#55555c}
+  button{font:inherit;font-weight:600;font-size:16px;color:#4a2fd6;background:#eee9ff;border:0;border-radius:10px;
+    padding:10px 16px;min-height:44px;cursor:pointer}
+  button:hover{background:#e0d8ff}
+  button:focus-visible,a:focus-visible{outline:3px solid #6b4eff;outline-offset:2px}
+  a{color:#5a3df0}
+  kbd{display:inline-flex;align-items:center;justify-content:center;min-width:32px;height:32px;padding:0 8px;
+    font:700 16px system-ui,sans-serif;color:#0b0b0f;background:#fff;border:2px solid #b9b5c9;border-bottom-width:4px;border-radius:8px}
+  kbd.on{background:#6b4eff;border-color:#4a2fd6;color:#fff}
+
+  /* Gra i samouczek obok siebie; --side to miejsce zajęte przez panel. */
+  #stage{display:flex;flex-direction:column;align-items:center}
+  #play{--side:0px;display:flex;align-items:flex-start;justify-content:center;gap:20px}
+  .help-open #play{--side:360px}
+  /* EmulatorJS nadaje #game wysokość 100%, więc proporcje trzyma ramka wokół niego. */
+  #frame{width:min(calc(96vw - var(--side)),calc((100vh - 225px)*1.5));min-width:300px;aspect-ratio:3/2;background:#000;
+    border-radius:12px;overflow:hidden}
+  #keys{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 20px;margin:0;padding:14px 0 0;
+    list-style:none;font-size:17px;max-width:calc(96vw - var(--side))}
+  #keys li{display:flex;align-items:center;gap:8px}
+  #keys kbd{min-width:44px;height:44px;font-size:20px}
+  #keys small{color:#55555c;font-size:14px}
+
+  #help{display:none;width:340px;background:#fff;border-radius:12px;padding:18px 20px;font-size:16px;line-height:1.5}
+  .help-open #help{display:block}
+  #help h2{margin:0 0 10px;font-size:20px}
+  #help ul{margin:0 0 16px;padding:0;list-style:none}
+  #help li{padding:8px 0;border-top:1px solid #ebe9f1}
+  #help li:first-child{border-top:0}
+  #help button{width:100%}
+  .help-open #show{display:none}
+  #show{position:absolute;top:12px;right:16px}
+  footer{text-align:center;font-size:14px;line-height:1.6;color:#55555c;padding:10px 12px 16px}
+  footer p{margin:0}
+  .t{display:none}
+  .nw{white-space:nowrap}
+
+  @media (max-width:899px){
+    #play{flex-direction:column;align-items:center}
+    .help-open #play{--side:0px}
+    #help{width:min(96vw,640px)}
+  }
+  /* Telefon i tablet: gra zajmuje resztę ekranu, a samouczek otwiera się na wierzchu. */
+  @media (pointer:coarse){
+    #keys,.k{display:none}
+    .t{display:inline-flex}
+    li.t{display:block}
+    header p{display:none}
+    header{display:flex;align-items:center;justify-content:space-between;width:100%;padding:8px 12px}
+    h1{font-size:18px}
+    #show,.help-open #show{display:block;position:static}
+    #play{display:block;width:100%}
+    #frame{width:100%;aspect-ratio:auto;height:calc(100vh - 60px);height:calc(100dvh - 60px);border-radius:0}
+    .help-open #help{position:fixed;inset:0;z-index:10;width:auto;border-radius:0;overflow:auto;font-size:18px}
+  }
+  @media (pointer:coarse) and (orientation:landscape){
+    header{display:none}
+    #frame{height:100vh;height:100dvh}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Plan Budowlany: Roguelike</h1>
+    <p>Zbuduj dom i przetrwaj budowę</p>
+  </div>
+  <button id="show" type="button" aria-controls="help">Jak grać</button>
+</header>
+<main id="play">
+  <div id="stage">
+    <div id="frame"><div id="game"></div></div>
+    <ul id="keys" aria-label="Klawisze">
+      <li><kbd data-k="ArrowUp ArrowDown ArrowLeft ArrowRight">↑ ↓ ← →</kbd> Ruch</li>
+      <li><kbd data-k="z">Z</kbd> <span>Wybierz, atak <small>(A)</small></span></li>
+      <li><kbd data-k="x">X</kbd> <span>Wróć, czekaj <small>(B)</small></span></li>
+      <li><kbd data-k="e">E</kbd> <span>Moc <small>(R)</small></span></li>
+      <li><kbd data-k="q">Q</kbd> <span>Mapa <small>(L)</small></span></li>
+      <li><kbd data-k="Enter">Enter</kbd> <span>Menu akcji <small>(START)</small></span></li>
+      <li><kbd data-k="v">V</kbd> <span>Telefon <small>(SELECT)</small></span></li>
+    </ul>
+  </div>
+  <aside id="help" aria-label="Jak grać">
+    <h2>Jak grać</h2>
+    <ul>
+      <li class="k">Gra pisze <b>A</b> i <b>B</b>. Naciśnij wtedy <span class="nw"><kbd>Z</kbd> i <kbd>X</kbd></span></li>
+      <li><b>Atak:</b> wejdź w problem albo użyj <kbd class="k">Z</kbd><kbd class="t">A</kbd><br>Przytrzymaj, żeby wycelować.</li>
+      <li><b>Czerwone pola:</b> zejdź z nich. Masz 2 tury.</li>
+      <li><b>Moc zawodu:</b> <kbd class="k">E</kbd><kbd class="t">R</kbd> gdy ikona pulsuje</li>
+      <li><b>Mało HP?</b> <kbd class="k">Enter</kbd><kbd class="t">Start</kbd> i wypij kawę z termosu.</li>
+      <li><b>Mapa:</b> przytrzymaj <kbd class="k">Q</kbd><kbd class="t">L</kbd></li>
+      <li><b>Ruch specjalny broni:</b> <kbd class="k">Q</kbd><kbd class="t">L</kbd> + <kbd class="k">Z</kbd><kbd class="t">A</kbd></li>
+      <li><b>Zmiana broni:</b> <kbd class="k">Q</kbd><kbd class="t">L</kbd> + <kbd class="k">X</kbd><kbd class="t">B</kbd></li>
+      <li class="t">Obróć telefon, żeby powiększyć grę.</li>
+    </ul>
+    <button id="hide" type="button">Ukryj</button>
+  </aside>
+</main>
+<footer>
+  <p><a href="https://planbudowlany.online">planbudowlany.online</a>
+  · Odtwarzacz: <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS</a>
+  (<a href="LICENSE-EmulatorJS.txt">GPL-3.0</a>), <a href="https://github.com/mgba-emu/mgba">mGBA</a> (MPL-2.0)</p>
+</footer>
+<script>
+  // Samouczek: na komputerze otwarty od razu, na telefonie po dotknięciu. Wybór zostaje w przeglądarce.
+  const root = document.documentElement, touch = matchMedia("(pointer:coarse)").matches;
+  const store = { get(){ try { return localStorage.getItem("pb-help"); } catch { return null; } },
+                  set(v){ try { localStorage.setItem("pb-help", v); } catch {} } };
+  const focusGame = () => { const e = window.EJS_emulator; if (e && e.started) e.elements.parent.focus({ preventScroll:true }); };
+  const setHelp = open => { root.classList.toggle("help-open", open); window.dispatchEvent(new Event("resize")); };
+  setHelp(!touch && store.get() !== "0");
+  document.getElementById("show").onclick = () => { setHelp(true); store.set("1"); };
+  document.getElementById("hide").onclick = () => { setHelp(false); store.set("0"); };
+  // Klawisze działają tylko, gdy gra ma fokus, więc oddajemy go po każdym kliknięciu na stronie.
+  document.addEventListener("click", ev => { if (!ev.target.closest("a")) focusGame(); });
+  // Podświetlenie wciśniętego klawisza.
+  const caps = [...document.querySelectorAll("[data-k]")];
+  const light = on => ev => caps.forEach(c => { if (c.dataset.k.split(" ").includes(ev.key.length === 1 ? ev.key.toLowerCase() : ev.key)) c.classList.toggle("on", on); });
+  addEventListener("keydown", light(true), true);
+  addEventListener("keyup", light(false), true);
+  addEventListener("blur", () => caps.forEach(c => c.classList.remove("on")));
+</script>
+<script>
+  window.EJS_player = "#game";
+  window.EJS_core = "gba";
+  window.EJS_gameUrl = "game.gba";
+  window.EJS_pathtodata = "data/";
+  window.EJS_gameName = "PlanBudowlany";
+  window.EJS_color = "#6b4eff";
+  window.EJS_language = "pl";
+  window.EJS_paths = { pl: "pl.json" };
+  // Bez kopii gry w IndexedDB: EmulatorJS rozpoznaje nową wersję tylko po rozmiarze pliku.
+  window.EJS_CacheLimit = 0;
+  window.EJS_defaultOptions = { "save-save-interval": "5" };
+  window.EJS_Buttons = {
+    saveState:false, loadState:false, screenRecord:false, gamepad:false, cheat:false, settings:false,
+    saveSavFiles:false, loadSavFiles:false, quickSave:false, quickLoad:false, screenshot:false,
+    cacheManager:false, exitEmulation:false, netplay:false, diskButton:false
+  };
+  // Układ GBA bez zmiany prędkości; Start i Select po bokach, żeby nie zasłaniały tekstu w poziomie.
+  window.EJS_VirtualGamepadSettings = [
+    { type:"button", text:"B", id:"b", location:"right", left:10, top:70, bold:true, input_value:0 },
+    { type:"button", text:"A", id:"a", location:"right", left:81, top:40, bold:true, input_value:8 },
+    { type:"dpad", id:"dpad", location:"left", left:"50%", top:"50%", joystickInput:false, inputValues:[4,5,6,7] },
+    { type:"button", text:"Start", id:"start", location:"right", right:3, top:135, fontSize:15, block:true, input_value:3 },
+    { type:"button", text:"Select", id:"select", location:"left", left:3, top:135, fontSize:15, block:true, input_value:2 },
+    { type:"button", text:"L", id:"l", location:"left", left:3, top:-90, bold:true, block:true, input_value:10 },
+    { type:"button", text:"R", id:"r", location:"right", right:3, top:-90, bold:true, block:true, input_value:11 }
+  ];
+  // EmulatorJS 4.2.3 przy zamykaniu strony odłącza katalog zapisów, zanim skończy się synchronizacja,
+  // i odświeżenie strony kasuje zapis gry. Wyłączamy tę procedurę i zapisujemy sami.
+  window.EJS_onGameStart = () => { window.EJS_emulator.functions.exit = []; };
+  // Zapis przy odświeżeniu, schowaniu karty i zablokowaniu telefonu (oprócz tego co 5 s).
+  document.addEventListener("visibilitychange", () => {
+    const e = window.EJS_emulator;
+    if (document.hidden && e && e.started) e.gameManager.saveSaveFiles();
+  });
+</script>
+<script src="data/loader.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "Start Game": "Zagraj",
+  "Loading...": "Wczytywanie...",
+  "Download Game Core": "Pobieranie",
+  "Decompress Game Core": "Rozpakowywanie",
+  "Download Game Data": "Pobieranie gry",
+  "Decompress Game Data": "Rozpakowywanie gry",
+  "Play": "Graj",
+  "Pause": "Pauza",
+  "Restart": "Od nowa",
+  "Mute": "Wycisz",
+  "Unmute": "Włącz dźwięk",
+  "Volume": "Głośność",
+  "Enter Fullscreen": "Pełny ekran",
+  "Exit Fullscreen": "Zamknij pełny ekran"
+}
