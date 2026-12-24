@@ -1,6 +1,6 @@
 # Roadmapa i pomysły – Plan Budowlany: Roguelike
 
-Stan na 2026-12-21. Jedno miejsce na to, co zrobione, co następne i jakie są pomysły. Szczegóły, historia i numery
+Stan na 2026-12-24. Jedno miejsce na to, co zrobione, co następne i jakie są pomysły. Szczegóły, historia i numery
 (#N) są w [`TODO.md`](../TODO.md), zmiany w wersjach w [`GBA/CHANGELOG.md`](../GBA/CHANGELOG.md).
 
 Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez decyzji
@@ -15,6 +15,9 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
 | 0.23.1 | Mniej kawy, drzwi magazynu z kłódką, nowe pęknięcie ściany | ✅ wydana w 0.23.2 |
 | **0.23.2** | Plecak, Skup i PSZOK, pauza i ekran Postać, czytelna czcionka na telefonie | ✅ GBA i strona wydane 2026-12-21; aplikacja mobilna w testach |
 | 0.24 / 0.3 | Pierwsza wersja w repo organizacji | ⬜ planowana |
+
+Publiczne repo (decyzja 2026-12-24): GBA, strona z grą i **Godot zamrożony na v0.23.2** jako demo open source.
+Dalszy rozwój Godota tylko w prywatnym repo organizacji.
 
 **Podział repozytoriów:** publiczne repo jest zamrożone na serii 0.23 i dostaje tylko poprawki balansu i rażących błędów
 (plecak był wyjątkiem). Nowe funkcje powstają w repo organizacji. Godot ma priorytet, GBA dostaje minimum.
@@ -43,7 +46,17 @@ Legenda: ✅ zrobione · 🔄 w toku · ⬜ do zrobienia · 💡 pomysł bez dec
 | ⬜ Synergie broni | Łańcuchy efektów (mokre + prąd, zaprawa + młot), lista w pomocy, ogłoszenie „Synergia!”, kombinacje ręka + kabura |
 
 ### Technika
-- ⬜ Buildy w chmurze: Xcode Cloud (iOS) i Bitrise (Android).
+- ⬜ Xcode Cloud do TestFlight: `./dev.sh` eksportuje projekt Xcode z Godota na osobną gałąź, Xcode Cloud z niej buduje,
+  podpisuje i wysyła (decyzja 2026-12-24: eksport lokalny, bo Xcode Cloud nie ma Godota, a pobieranie go za każdym
+  razem zjada limit ~25 h/mies.). Workflow w App Store Connect zakłada właściciel. Android dalej `./dev.sh deploy android play`.
+
+### Platformy: Game Center i Google Play Games (decyzja 2026-12-24)
+- ⬜ Osiągnięcia: pierwszy dom, wygrana każdym zawodem, Trudny, sekret Zaplecza, odznaki z gry.
+- ⬜ Rankingi: najlepszy wynik, najszybsza budowa, ranking codziennej budowy (wszyscy grają ten sam seed).
+- ⬜ Wtyczki Godot 4 (iOS Game Center, Android Play Games Services) wołane z C#; na desktopie i w GBA nic nie robią.
+- ⬜ Konsole: Game Center i osiągnięcia w App Store Connect; Play Games Services w Play Console (projekt Google Cloud,
+  OAuth); aktualizacja formularza bezpieczeństwa danych i polityki prywatności.
+- Bez zapisu w chmurze: ten przejmie konto PlanBudowlany (sekcja 6).
 - ⬜ Wspólne źródło danych gry dla GBA i Godota po podziale repozytoriów (dziś `GBA/data/game.json`).
 
 ## 4. Pomysły na zawartość
@@ -97,7 +110,7 @@ jako sojusznik.
 | 7 | Powiadomienie „Nowa codzienna budowa” | ⬜ |
 | 8 | Widżet / Live Activity | 💡 |
 | 9 | Udostępnianie wyniku obrazkiem z linkiem | ⬜ |
-| 10 | Osiągnięcia i tabela wyników w Game Center / Google Play Games | ⬜ |
+| 10 | Osiągnięcia i tabela wyników w Game Center / Google Play Games – rozpisane w sekcji 3 | ⬜ |
 
 ## 6. Połączenie z aplikacją PlanBudowlany
 
@@ -106,7 +119,7 @@ Wymaga uzgodnienia API z zespołem PB.
 
 | # | Pomysł |
 |---|---|
-| 55 | Opcjonalne logowanie kontem PlanBudowlany |
+| 55 | Opcjonalne logowanie kontem PlanBudowlany – następne po Game Center / Play Games; najpierw przegląd API dev-api `/scalar` i plan |
 | 16, 58 | Zapis w chmurze: profil i budowa w toku, scalanie dwóch urządzeń, tryb offline |
 | 56, 57 | Kosmetyka dla posiadaczy konta i subskrypcji |
 | 59 | „Twój dom z gry” jako przykładowy harmonogram w aplikacji |
@@ -132,9 +145,10 @@ Wymaga uzgodnienia API z zespołem PB.
 ## 9. Proponowana kolejność
 
 1. Sprawdzić 0.23.2 na telefonie i wysłać do sklepów.
-2. 0.24: karta i porównanie broni, boss areny, synergie. Równolegle buildy w chmurze.
-3. Pakiet zawartości: „Dom Kevina” jako nowy kontrakt, Zaplecze, sąsiad z działki.
-4. Konto PlanBudowlany i zapis w chmurze, po uzgodnieniu API.
-5. Nowe zawody i bossowie, przegląd mocy, trudność wg gracza.
+2. 0.24: karta i porównanie broni, boss areny, synergie. Równolegle Xcode Cloud do TestFlight.
+3. Game Center i Google Play Games: osiągnięcia i rankingi.
+4. Pakiet zawartości: „Dom Kevina” jako nowy kontrakt, Zaplecze, sąsiad z działki.
+5. Konto PlanBudowlany i zapis w chmurze, po uzgodnieniu API.
+6. Nowe zawody i bossowie, przegląd mocy, trudność wg gracza.
 
-Kolejność 2–5 to propozycja, decyduje właściciel.
+Kolejność 2–6 to propozycja, decyduje właściciel.
