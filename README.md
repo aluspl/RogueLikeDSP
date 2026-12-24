@@ -1,9 +1,9 @@
 # RogueLikeDSP – PlanBudowlany RogueLike (dawniej LifeLike)
 
-> **Stan repozytorium:** to publiczne repo zostaje zamrożone na serii **0.23** (ostatnia otwarta,
-> wersja GBA i Godot obok siebie) jako przykład wspólnej logiki C++/C#. Wersja Godot jest
-> od v0.23.2 rozwijana i budowana w prywatnym repozytorium organizacji; tu zostaje wersja GBA i strona z grą. Publiczne repo dostaje jeszcze tylko poprawki balansu i rażących błędów
-> (wydania 0.23.x).
+> **Stan repozytorium:** to publiczne repo zostaje zamrożone na serii **0.23** jako demo open source
+> i przykład wspólnej logiki C++/C#. Jest tu wersja GBA, strona z grą w przeglądarce i **wersja Godot
+> zamrożona na v0.23.2**. Dalszy rozwój Godota (aplikacja mobilna) idzie w prywatnym repozytorium
+> organizacji. Publiczne repo dostaje już tylko poprawki balansu i rażących błędów (wydania 0.23.x).
 
 Roguelike o budowie domu: przechodzisz 10 etapów budowy w 3 aktach (Fundamenty → … → Wykończenie i odbiór; po
 8. wygranej przed nimi Akt 0 „Papierologia” – pozwolenie i przyłącza, boss Decyzja odmowna), a
