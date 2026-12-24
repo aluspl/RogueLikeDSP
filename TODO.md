@@ -1,7 +1,7 @@
 # TODO – PlanBudowlany RogueLike
 
 **Roadmapa i pomysły w jednym miejscu: [`docs/ROADMAP.md`](docs/ROADMAP.md)** (stan na 2026-12-21). Ten plik to szczegóły i historia.
-Ostatnia wydana wersja: v0.23.0; otwarta: **v0.23.2** (branch `dev/0.23`). Zasada: pomysły i poprawki trafiają do otwartej
+Ostatnia wydana wersja: **v0.23.2** (GBA i strona, 2026-12-21; aplikacja mobilna w testach). Publiczne repo dostaje już tylko poprawki. Zasada: pomysły i poprawki trafiają do otwartej
 wersji, po skończonym pakiecie changelog i pytanie „wydajemy?”; pełny zestaw testów (skill `rogue-test`) raz przed wydaniem.
 Historia zmian: [`GBA/CHANGELOG.md`](GBA/CHANGELOG.md). Opis projektów: [`README.md`](README.md).
 
@@ -50,7 +50,7 @@ Kolejność: A – rdzeń i GBA (po bossie Inspekcja Pracy), B – Godot i mobil
 | 7 | Powiadomienia systemowe („Nowa codzienna budowa”) | B | ⬜ | — |
 | 8 | Widżet / Live Activity z postępem budowy | B (natywne rozszerzenie iOS) | ⬜ | — |
 | 9 | Udostępnianie wyniku (obrazek + link planbudowlany.online) | B | ⬜ | ⬜ (kod QR z wynikiem) |
-| 10 | Game Center / Google Play Games: osiągnięcia z odznak, tabela wyników | B (konfiguracja w App Store Connect) | ⬜ | — |
+| 10 | Game Center / Google Play Games: osiągnięcia z odznak, tabela wyników, ranking codziennej budowy (2026-12-24: w roadmapie po 0.24, bez zapisu w chmurze) | B (konfiguracja w App Store Connect i Play Console) | ⬜ | — |
 | 11 | 2.5D: kamera 3/4, latarka czołowa, cienie ścian | C | ✅ (v0.21.54: widok 3/4 – prototyp, latarka, wysokie ściany) | — |
 | 12 | Ulewa jako pogoda na etapie Dach (deszcz, kałuże, poślizg) | C | ⬜ | ⬜ (prostszy efekt) |
 | 13 | Po wygranej: harmonogram domu w stylu aplikacji + „Zaplanuj swoją budowę” | A/B | ✅ | ✅ |
@@ -418,6 +418,6 @@ Historia zmian: [`GBA/CHANGELOG.md`](GBA/CHANGELOG.md), postęp Godota: [`GODOT/
 
 ## Następne (2026-10-09)
 - ✅ Godot (projekt A, 2026-11-05; GBA bez zmian – decyzja: Godot ma priorytet) UX: przepływ po wygranej i przegranej – pokazać, że zdobyte doświadczenie można wydać; przy starcie nowej gry, jeśli doświadczenie > 0, komunikat z przejściem do widoku ulepszeń (GBA i Godot); ogólny przegląd UX
-- ⬜ Xcode Cloud: pipeline automatycznie wysyła build iOS na TestFlight
-- ⬜ Godot w prywatnym repo w organizacji LifeLike-Szymon-Motyka (po wejściu integracji); GBA zostaje open source
+- ⬜ Xcode Cloud: pipeline automatycznie wysyła build iOS na TestFlight (2026-12-24: wariant z eksportem lokalnym przez `./dev.sh`, plan w docs/ROADMAP.md)
+- ✅ Godot w prywatnym repo w organizacji LifeLike-Szymon-Motyka (od v0.23.2); w publicznym repo GBA, strona i Godot zamrożony na v0.23.2 jako demo open source (decyzja 2026-12-24)
 - ⬜ Wspólne źródło konfiguracji dla GBA i Godot (dziś `GBA/data/game.json` kopiowany do Godota przy buildzie; po podziale repo potrzebny inny mechanizm, np. submodule, paczka albo osobny pakiet danych)
